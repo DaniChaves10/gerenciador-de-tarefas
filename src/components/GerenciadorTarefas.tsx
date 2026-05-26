@@ -9,14 +9,11 @@ import { ResumoTarefas } from './ResumoTarefas'
 import { useContadorDeTarefas } from '@/src/hooks/useContadorDeTarefas'
 import type { Tarefa } from '@/src/types/tarefa'
 
-const tarefasIniciais: Tarefa[] = [
-  { id: '1', titulo: 'Estudar React Testing Library', concluida: true },
-  { id: '2', titulo: 'Implementar testes unitários', concluida: false },
-  { id: '3', titulo: 'Revisar documentação do Jest', concluida: false },
-  { id: '4', titulo: 'Criar componentes acessíveis', concluida: true },
-]
+interface GerenciadorTarefasProps {
+  tarefasIniciais: Tarefa[]
+}
 
-export function GerenciadorTarefas() {
+export function GerenciadorTarefas({ tarefasIniciais }: GerenciadorTarefasProps) {
   const [tarefas, setTarefas] = useState<Tarefa[]>(tarefasIniciais)
   const { total, concluidas, pendentes } = useContadorDeTarefas(tarefas)
 
